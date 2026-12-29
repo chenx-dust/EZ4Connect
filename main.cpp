@@ -19,6 +19,9 @@
 int main(int argc, char *argv[])
 {
     SingleApplication app(argc, argv, false, SingleApplication::Mode::System);
+#if defined(Q_OS_MACOS)
+    QApplication::setStyle(QStringLiteral("Fusion"));
+#endif
     QApplication::setApplicationName(ApplicationConstants::ApplicationName);
     QApplication::setApplicationDisplayName(ApplicationConstants::ApplicationName);
     QApplication::setApplicationVersion(PROJ_VER);
