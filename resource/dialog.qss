@@ -23,6 +23,7 @@ QDialog QGroupBox {
 QDialog QGroupBox::title {
     subcontrol-origin: margin;
     subcontrol-position: top left;
+    background: transparent;
     left: 2px;
     padding: 0 0 6px 0;
 }
@@ -131,9 +132,11 @@ QDialog QSpinBox::down-arrow {
 
 /* 复选框与单选框 */
 
+/* 最小高度与输入框一致（24px），让只含勾选框或单选框的行与含输入框的行等高 */
 QDialog QCheckBox,
 QDialog QRadioButton {
     font-size: 13px;
+    min-height: 24px;
     spacing: 8px;
 }
 
