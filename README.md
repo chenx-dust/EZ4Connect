@@ -9,13 +9,12 @@
 
 改进的 ZJU-Connect 图形界面
 
-## 🎉 现已正式提供 aTrust 支持
-
-如使用中遇到问题，可加入 ZJU-Connect 用户反馈 QQ 群 1037726410 交流。
-
 <div align="center">
 <img src="docs/main.png" width="600px">
 </div>
+
+> [!NOTE]
+> 如使用中遇到问题，可加入 ZJU-Connect 用户反馈 QQ 群 1037726410 交流反馈。
 
 ## 使用方式
 
@@ -35,7 +34,7 @@
 
 2. 在主界面中点击“连接服务器”。如果只需进行校园网页浏览，则选择“设置系统代理”后即可使用。
 
-如果需要配合 Clash / Mihomo 进行高级的分流操作，可以参见： [高级使用方式](docs/ADVANCED_USAGE.md)
+如果需要配合 Clash / Mihomo 进行高级的分流操作，可以参见：[高级使用方式](docs/ADVANCED_USAGE.md)
 
 ## 路线图
 
@@ -49,16 +48,15 @@
 
 ## 开发
 
-项目的分层、依赖方向和新增代码归属规则见
-[架构说明](docs/ARCHITECTURE.md)。
+项目的分层、依赖方向和新增代码归属规则见 [架构说明](docs/ARCHITECTURE.md)。
 
 ## 许可证
 
-本项目遵循 [GNU General Public License Version 3](LICENSE) 开源。
+本项目遵循 [GNU General Public License Version 3](LICENSE) 授权开放源代码。
 
 ## 致谢
 
 - [Mythologyli/ZJU-Connect-for-Windows](https://github.com/Mythologyli/ZJU-Connect-for-Windows)
 - [Mythologyli/zju-connect](https://github.com/Mythologyli/zju-connect)
 
-> 欢迎加入 HITSZ 开源技术协会 [@hitszosa](https://github.com/hitszosa)
+欢迎关注 HITSZ 开源技术协会 [@hitszosa](https://github.com/hitszosa)
