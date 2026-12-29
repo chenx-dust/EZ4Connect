@@ -714,427 +714,355 @@
       <attribute name="title">
        <string>高级</string>
       </attribute>
-      <layout class="QVBoxLayout" name="zjuConnectTabLayout">
-       <property name="leftMargin">
-        <number>0</number>
+      <layout class="QGridLayout" name="gridLayout_3">
+       <property name="verticalSpacing">
+        <number>4</number>
        </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QScrollArea" name="zjuConnectScrollArea">
-         <property name="frameShape">
-          <enum>QFrame::Shape::NoFrame</enum>
+       <item row="4" column="0">
+        <widget class="QLabel" name="dnsServerBindLabel">
+         <property name="text">
+          <string>DNS 监听地址</string>
          </property>
-         <property name="horizontalScrollBarPolicy">
-          <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+        </widget>
+       </item>
+       <item row="4" column="1" colspan="3">
+        <widget class="QLineEdit" name="dnsServerBindLineEdit">
+         <property name="placeholderText">
+          <string>留空则禁用，例如 127.0.0.1:53</string>
          </property>
-         <property name="widgetResizable">
-          <bool>true</bool>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="localDnsServerLabel">
+         <property name="text">
+          <string>本地 DNS</string>
          </property>
-         <widget class="QWidget" name="zjuConnectScrollContents">
-          <layout class="QVBoxLayout" name="zjuConnectContentLayout">
-           <property name="leftMargin">
-            <number>9</number>
+        </widget>
+       </item>
+       <item row="3" column="1" colspan="3">
+        <widget class="QLineEdit" name="localDnsServerLineEdit">
+         <property name="placeholderText">
+          <string>用于解析 VPN 服务器域名，留空则使用系统 DNS</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="1" colspan="3">
+        <widget class="QLineEdit" name="shadowsocksUrlLineEdit">
+         <property name="placeholderText">
+          <string>不填则不启用，格式：ss://chiper:password@server:port</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel5">
+         <property name="text">
+          <string>SOCKS5 代理端口</string>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel6_3">
+         <property name="text">
+          <string>直连代理</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1" colspan="3">
+        <widget class="QSpinBox" name="dnsTTLSpinBox">
+         <property name="maximum">
+          <number>2147483647</number>
+         </property>
+         <property name="value">
+          <number>3600</number>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="dnsLineEdit">
+         <property name="placeholderText">
+          <string>勾选自动，否则不应留空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1" colspan="3">
+        <widget class="QLineEdit" name="secondaryDnsLineEdit">
+         <property name="placeholderText">
+          <string>不填则采用系统 DNS ，使用 DNS 劫持必须填写</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel10">
+         <property name="text">
+          <string>Shadowsocks 代理</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel6">
+         <property name="text">
+          <string>HTTP 代理端口</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2" colspan="2">
+        <widget class="QCheckBox" name="dnsAutoCheckBox">
+         <property name="text">
+          <string>自动</string>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel12">
+         <property name="text">
+          <string>节点优选间隔（秒）</string>
+         </property>
+        </widget>
+       </item>
+       <item row="19" column="0" colspan="4">
+        <widget class="QPushButton" name="portForwardingPushButton">
+         <property name="text">
+          <string>其他设置（端口转发、自定义参数等）</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel9_2">
+         <property name="text">
+          <string>DNS TTL（秒）</string>
+         </property>
+        </widget>
+       </item>
+       <item row="20" column="0" colspan="4">
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="10" column="1" colspan="3">
+        <widget class="QLineEdit" name="dialDirectProxyLineEdit">
+         <property name="placeholderText">
+          <string>直连情况下走的代理，支持：socks://... 或 http://...</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel8">
+         <property name="text">
+          <string>DNS 服务器</string>
+         </property>
+        </widget>
+       </item>
+       <item row="15" column="0" colspan="4">
+        <widget class="Line" name="line">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel9">
+         <property name="text">
+          <string>备用 DNS</string>
+         </property>
+        </widget>
+       </item>
+       <item row="16" column="0" colspan="4">
+        <layout class="QGridLayout" name="gridLayout_4">
+         <property name="verticalSpacing">
+          <number>4</number>
+         </property>
+         <item row="0" column="1">
+          <widget class="QCheckBox" name="keepAliveCheckBox">
+           <property name="text">
+            <string>定时保活</string>
            </property>
-           <property name="topMargin">
-            <number>9</number>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QCheckBox" name="disableServerConfigCheckBox">
+           <property name="text">
+            <string>忽略服务器配置</string>
            </property>
-           <property name="rightMargin">
-            <number>12</number>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QCheckBox" name="tunCheckBox">
+           <property name="text">
+            <string>TUN 模式</string>
            </property>
-           <property name="bottomMargin">
-            <number>9</number>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QCheckBox" name="outsideAccessCheckBox">
+           <property name="text">
+            <string>允许外部访问</string>
            </property>
-           <item>
-            <widget class="QGroupBox" name="dnsGroupBox">
-             <property name="title">
-              <string>DNS</string>
-             </property>
-             <layout class="QGridLayout" name="dnsLayout">
-              <property name="verticalSpacing">
-               <number>4</number>
-              </property>
-              <item row="0" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel8">
-                <property name="text">
-                 <string>DNS 服务器</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="1">
-               <widget class="QLineEdit" name="dnsLineEdit">
-                <property name="placeholderText">
-                 <string>勾选自动，否则不应留空</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="2" colspan="2">
-               <widget class="QCheckBox" name="dnsAutoCheckBox">
-                <property name="text">
-                 <string>自动</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel9">
-                <property name="text">
-                 <string>备用 DNS</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="1" colspan="3">
-               <widget class="QLineEdit" name="secondaryDnsLineEdit">
-                <property name="placeholderText">
-                 <string>不填则采用系统 DNS ，使用 DNS 劫持必须填写</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="0">
-               <widget class="QLabel" name="localDnsServerLabel">
-                <property name="text">
-                 <string>本地 DNS</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="1" colspan="3">
-               <widget class="QLineEdit" name="localDnsServerLineEdit">
-                <property name="placeholderText">
-                 <string>用于解析 VPN 服务器域名，留空则使用系统 DNS</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="0">
-               <widget class="QLabel" name="dnsServerBindLabel">
-                <property name="text">
-                 <string>DNS 监听地址</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="1" colspan="3">
-               <widget class="QLineEdit" name="dnsServerBindLineEdit">
-                <property name="placeholderText">
-                 <string>留空则禁用，例如 127.0.0.1:53</string>
-                </property>
-               </widget>
-              </item>
-              <item row="4" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel9_2">
-                <property name="text">
-                 <string>DNS TTL（秒）</string>
-                </property>
-               </widget>
-              </item>
-              <item row="4" column="1" colspan="3">
-               <widget class="QSpinBox" name="dnsTTLSpinBox">
-                <property name="maximum">
-                 <number>2147483647</number>
-                </property>
-                <property name="value">
-                 <number>3600</number>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QGroupBox" name="proxyGroupBox">
-             <property name="title">
-              <string>代理</string>
-             </property>
-             <layout class="QGridLayout" name="proxyLayout">
-              <property name="verticalSpacing">
-               <number>4</number>
-              </property>
-              <item row="0" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel5">
-                <property name="text">
-                 <string>SOCKS5 代理端口</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="1" colspan="3">
-               <widget class="QSpinBox" name="socks5PortSpinBox">
-                <property name="maximum">
-                 <number>65535</number>
-                </property>
-                <property name="value">
-                 <number>11080</number>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel6">
-                <property name="text">
-                 <string>HTTP 代理端口</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="1" colspan="3">
-               <widget class="QSpinBox" name="httpPortSpinBox">
-                <property name="maximum">
-                 <number>65535</number>
-                </property>
-                <property name="value">
-                 <number>11081</number>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel10">
-                <property name="text">
-                 <string>Shadowsocks 代理</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="1" colspan="3">
-               <widget class="QLineEdit" name="shadowsocksUrlLineEdit">
-                <property name="placeholderText">
-                 <string>不填则不启用，格式：ss://chiper:password@server:port</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel6_3">
-                <property name="text">
-                 <string>直连代理</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="1" colspan="3">
-               <widget class="QLineEdit" name="dialDirectProxyLineEdit">
-                <property name="placeholderText">
-                 <string>直连情况下走的代理，支持：socks://... 或 http://...</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QGroupBox" name="connectionGroupBox">
-             <property name="title">
-              <string>连接</string>
-             </property>
-             <layout class="QGridLayout" name="connectionLayout">
-              <property name="verticalSpacing">
-               <number>4</number>
-              </property>
-              <item row="0" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel12">
-                <property name="text">
-                 <string>节点优选间隔（秒）</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="1" colspan="3">
-               <widget class="QSpinBox" name="updateBestNodesIntervalSpinBox">
-                <property name="maximum">
-                 <number>2147483647</number>
-                </property>
-                <property name="value">
-                 <number>300</number>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel6_4">
-                <property name="text">
-                 <string>定时保活 URL</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="1" colspan="3">
-               <widget class="QLineEdit" name="keepAliveUrlLineEdit">
-                <property name="placeholderText">
-                 <string>用于定时保活的 URL，留空为 DNS 保活</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="0">
-               <widget class="QLabel" name="zjuConnectTabLabel6_5">
-                <property name="text">
-                 <string>绑定网络接口</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="1" colspan="3">
-               <widget class="QLineEdit" name="bindInterfaceLineEdit">
-                <property name="placeholderText">
-                 <string>用于建立连接的网络接口，留空为自动选择</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QGroupBox" name="optionsGroupBox">
-             <property name="title">
-              <string>选项</string>
-             </property>
-             <layout class="QGridLayout" name="gridLayout_4">
-              <property name="verticalSpacing">
-               <number>4</number>
-              </property>
-              <item row="0" column="1">
-               <widget class="QCheckBox" name="keepAliveCheckBox">
-                <property name="text">
-                 <string>定时保活</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="1">
-               <widget class="QCheckBox" name="disableServerConfigCheckBox">
-                <property name="text">
-                 <string>忽略服务器配置</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="0">
-               <widget class="QCheckBox" name="tunCheckBox">
-                <property name="text">
-                 <string>TUN 模式</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="2">
-               <widget class="QCheckBox" name="outsideAccessCheckBox">
-                <property name="text">
-                 <string>允许外部访问</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="0">
-               <widget class="QCheckBox" name="skipDomainResourceCheckBox">
-                <property name="text">
-                 <string>忽略域名资源</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="2">
-               <widget class="QCheckBox" name="proxyAllCheckBox">
-                <property name="text">
-                 <string>代理全部流量</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="1">
-               <widget class="QCheckBox" name="routeCheckBox">
-                <property name="toolTip">
-                 <string>TUN 模式下有效</string>
-                </property>
-                <property name="text">
-                 <string>设置路由（TUN）</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="0">
-               <widget class="QCheckBox" name="multiLineCheckBox">
-                <property name="text">
-                 <string>自动选择线路</string>
-                </property>
-                <property name="autoExclusive">
-                 <bool>false</bool>
-                </property>
-                <property name="tristate">
-                 <bool>false</bool>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="2">
-               <widget class="QCheckBox" name="dnsHijackCheckBox">
-                <property name="toolTip">
-                 <string>TUN 模式下有效</string>
-                </property>
-                <property name="text">
-                 <string>DNS 劫持（TUN）</string>
-                </property>
-               </widget>
-              </item>
-              <item row="4" column="0">
-               <widget class="QCheckBox" name="fakeIPCheckBox">
-                <property name="toolTip">
-                 <string>aTrust 协议 TUN 模式下有效</string>
-                </property>
-                <property name="text">
-                 <string>Fake IP（TUN）</string>
-                </property>
-               </widget>
-              </item>
-              <item row="4" column="1">
-               <widget class="QCheckBox" name="tcpTunnelModeCheckBox">
-                <property name="text">
-                 <string>禁用 L3 隧道</string>
-                </property>
-               </widget>
-              </item>
-              <item row="4" column="2">
-               <widget class="QCheckBox" name="autoDetectInterfaceCheckBox">
-                <property name="toolTip">
-                 <string>自动检测并绑定 VPN 底层网络接口</string>
-                </property>
-                <property name="text">
-                 <string>自动检测网口</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="1">
-               <widget class="QCheckBox" name="zjuDefaultCheckBox">
-                <property name="text">
-                 <string>ZJU 默认配置</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="0">
-               <widget class="QCheckBox" name="disableDNSCheckBox">
-                <property name="text">
-                 <string>禁用内部 DNS</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="2">
-               <widget class="QCheckBox" name="credentialsAsArgumentsCheckBox">
-                <property name="toolTip">
-                 <string>不勾选则凭据以环境变量传递</string>
-                </property>
-                <property name="text">
-                 <string>凭据以参数传递</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QPushButton" name="portForwardingPushButton">
-             <property name="text">
-              <string>其他设置（端口转发、自定义参数等）</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <spacer name="verticalSpacer">
-             <property name="orientation">
-              <enum>Qt::Orientation::Vertical</enum>
-             </property>
-             <property name="sizeHint" stdset="0">
-              <size>
-               <width>20</width>
-               <height>40</height>
-              </size>
-             </property>
-            </spacer>
-           </item>
-          </layout>
-         </widget>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QCheckBox" name="skipDomainResourceCheckBox">
+           <property name="text">
+            <string>忽略域名资源</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QCheckBox" name="proxyAllCheckBox">
+           <property name="text">
+            <string>代理全部流量</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QCheckBox" name="routeCheckBox">
+           <property name="toolTip">
+            <string>TUN 模式下有效</string>
+           </property>
+           <property name="text">
+            <string>设置路由（TUN）</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QCheckBox" name="multiLineCheckBox">
+           <property name="text">
+            <string>自动选择线路</string>
+           </property>
+           <property name="autoExclusive">
+            <bool>false</bool>
+           </property>
+           <property name="tristate">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QCheckBox" name="dnsHijackCheckBox">
+           <property name="toolTip">
+            <string>TUN 模式下有效</string>
+           </property>
+           <property name="text">
+            <string>DNS 劫持（TUN）</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QCheckBox" name="fakeIPCheckBox">
+           <property name="toolTip">
+            <string>aTrust 协议 TUN 模式下有效</string>
+           </property>
+           <property name="text">
+            <string>Fake IP（TUN）</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QCheckBox" name="tcpTunnelModeCheckBox">
+           <property name="text">
+            <string>禁用 L3 隧道</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QCheckBox" name="autoDetectInterfaceCheckBox">
+           <property name="toolTip">
+            <string>自动检测并绑定 VPN 底层网络接口</string>
+           </property>
+           <property name="text">
+            <string>自动检测网口</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QCheckBox" name="zjuDefaultCheckBox">
+           <property name="text">
+            <string>ZJU 默认配置</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QCheckBox" name="disableDNSCheckBox">
+           <property name="text">
+            <string>禁用内部 DNS</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QCheckBox" name="credentialsAsArgumentsCheckBox">
+           <property name="toolTip">
+            <string>不勾选则凭据以环境变量传递</string>
+           </property>
+           <property name="text">
+            <string>凭据以参数传递</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="6" column="1" colspan="3">
+        <widget class="QSpinBox" name="socks5PortSpinBox">
+         <property name="maximum">
+          <number>65535</number>
+         </property>
+         <property name="value">
+          <number>11080</number>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="1" colspan="3">
+        <widget class="QSpinBox" name="updateBestNodesIntervalSpinBox">
+         <property name="maximum">
+          <number>2147483647</number>
+         </property>
+         <property name="value">
+          <number>300</number>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1" colspan="3">
+        <widget class="QSpinBox" name="httpPortSpinBox">
+         <property name="maximum">
+          <number>65535</number>
+         </property>
+         <property name="value">
+          <number>11081</number>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="1" colspan="3">
+        <widget class="QLineEdit" name="keepAliveUrlLineEdit">
+         <property name="placeholderText">
+          <string>用于定时保活的 URL，留空为 DNS 保活</string>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel6_4">
+         <property name="text">
+          <string>定时保活 URL</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="1" colspan="3">
+        <widget class="QLineEdit" name="bindInterfaceLineEdit">
+         <property name="placeholderText">
+          <string>用于建立连接的网络接口，留空为自动选择</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="0">
+        <widget class="QLabel" name="zjuConnectTabLabel6_5">
+         <property name="text">
+          <string>绑定网络接口</string>
+         </property>
         </widget>
        </item>
       </layout>

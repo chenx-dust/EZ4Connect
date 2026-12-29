@@ -247,19 +247,9 @@ ExtraSettingWindow QGroupBox QLabel {
 
 /* ---- 设置窗口 ---- */
 
-/* “高级”页内容较多，放在滚动区域中，滚动区域本身不绘制背景 */
-#zjuConnectScrollArea,
-#zjuConnectScrollContents {
-    background: transparent;
-}
-
 /* 同一页内各分组的标签列宽度统一，输入框左边缘对齐 */
 #loginTab QGroupBox QLabel {
     min-width: 76px;
-}
-
-#zjuConnectTab QGroupBox QLabel {
-    min-width: 124px;
 }
 
 /* 分隔符号不参与对齐 */
