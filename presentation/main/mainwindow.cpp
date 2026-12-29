@@ -70,10 +70,7 @@ MainWindow::MainWindow(
     upgradeSettings();
 
     ui->setupUi(this);
-#ifdef Q_OS_MACOS
-    const QMargins centralMargins = ui->centralWidget->contentsMargins();
-    ui->centralWidget->setContentsMargins(centralMargins.left(), 12, centralMargins.right(), centralMargins.bottom());
-#endif
+    ui->pushButton1->setFocus();
     ui->logPlainTextEdit->setFont(
         QFontDatabase::systemFont(QFontDatabase::FixedFont)
     );

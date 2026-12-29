@@ -1,203 +1,223 @@
-QMainWindow {
-    background: #141b20;
+QMainWindow,
+#logPanel,
+#logHeader {
+    background: #121619;
 }
 
 QLabel,
 QPlainTextEdit,
 QMenuBar,
 QMenu {
-    color: #e6edf1;
+    color: #e5eaee;
 }
 
 QMenuBar {
-    background: #141b20;
+    background: #121619;
+    border-bottom-color: #242a30;
 }
 
 QMenuBar::item:selected {
-    background: #24323a;
+    background: #20262b;
 }
 
 QMenu {
-    background: #1d272d;
-    border-color: #354650;
+    background: #1c2125;
+    border-color: #2e353b;
 }
 
 QMenu::item:selected {
-    background: #243f4d;
-    color: #9fdcff;
+    background: #213547;
+    color: #a9d0f2;
 }
 
-#applicationNameLabel {
-    color: #f0f5f7;
+QMenu::item:disabled {
+    color: #5e6870;
 }
 
-#applicationSubtitleLabel,
-#logSubtitleLabel,
-#logHintLabel,
-#supportLabel {
-    color: #9eafb9;
+QMenu::separator {
+    background: #2e353b;
 }
 
-#versionLabel {
-    background: #26333b;
-    color: #bdcbd3;
+/* 侧栏 */
+
+#sidebar {
+    background: #171b1f;
+    border-right-color: #242a30;
 }
 
-#controlPanel,
-#logPanel {
-    background: #1c252b;
-    border-color: #30404a;
-}
-
-#connectionEyebrowLabel,
-#profileEyebrowLabel {
-    color: #a4b4bd;
-}
-
+#applicationNameLabel,
 #statusTitleLabel,
 #profileNameLabel,
 #logTitleLabel {
-    color: #edf3f6;
+    color: #eef2f5;
+}
+
+#versionLabel,
+#connectionEyebrowLabel,
+#profileEyebrowLabel,
+#qqGroupLabel {
+    color: #707b84;
 }
 
 #statusDetailLabel,
-#profileDetailLabel,
-#qqGroupLabel {
-    color: #acbac2;
+#profileDetailLabel {
+    color: #9da8b0;
 }
 
 #statusIndicator {
-    background: #71838e;
+    color: #6d7881;
 }
 
 #statusIndicator[connectionState="starting"],
 #statusIndicator[connectionState="reconnecting"] {
-    background: #dfa24f;
+    color: #e3a645;
 }
 
 #statusIndicator[connectionState="running"] {
-    background: #5acb83;
+    color: #4cc38a;
 }
 
 #statusIndicator[connectionState="stopping"] {
-    background: #8b9ca6;
+    color: #8a959e;
 }
 
 #statusIndicator[connectionState="failed"] {
-    background: #dc7777;
+    color: #e36b6b;
 }
 
-QPushButton#guidePushButton,
-QPushButton#settingPushButton,
-QPushButton#pushButton1,
-QPushButton#pushButton2,
+/* 日志区 */
+
+#logHeader {
+    border-bottom-color: #20262b;
+}
+
+#logPlainTextEdit {
+    background: #121619;
+    color: #d3dbe0;
+    selection-background-color: #24465f;
+    selection-color: #f1f6f9;
+}
+
+QScrollBar::handle:vertical,
+QScrollBar::handle:horizontal {
+    background: #353e45;
+}
+
+QScrollBar::handle:vertical:hover,
+QScrollBar::handle:horizontal:hover {
+    background: #4a555d;
+}
+
+/* 文字按钮 */
+
 QPushButton#openLogPushButton,
 QPushButton#copyLogPushButton,
 QPushButton#clearLogPushButton {
-    background: #243038;
-    border-color: #40545f;
-    color: #dfe8ed;
+    color: #a6b0b8;
 }
 
-QPushButton#guidePushButton:hover,
-QPushButton#settingPushButton:hover,
-QPushButton#pushButton1:hover,
-QPushButton#pushButton2:hover,
 QPushButton#openLogPushButton:hover,
 QPushButton#copyLogPushButton:hover,
 QPushButton#clearLogPushButton:hover {
-    background: #2b3b44;
-    border-color: #5d7684;
+    background: #222930;
+    color: #eef2f5;
 }
 
-QPushButton#guidePushButton:pressed,
-QPushButton#settingPushButton:pressed,
-QPushButton#pushButton1:pressed,
-QPushButton#pushButton2:pressed,
 QPushButton#openLogPushButton:pressed,
 QPushButton#copyLogPushButton:pressed,
 QPushButton#clearLogPushButton:pressed {
-    background: #192329;
+    background: #1b2126;
 }
 
-QPushButton#guidePushButton:focus,
-QPushButton#settingPushButton:focus,
-QPushButton#pushButton1:focus,
-QPushButton#pushButton2:focus,
 QPushButton#openLogPushButton:focus,
 QPushButton#copyLogPushButton:focus,
 QPushButton#clearLogPushButton:focus {
-    border-color: #69c4ed;
+    border-color: #36597a;
 }
 
-QPushButton#guidePushButton:disabled,
-QPushButton#settingPushButton:disabled,
-QPushButton#pushButton1:disabled,
-QPushButton#pushButton2:disabled,
-QPushButton#openLogPushButton:disabled,
-QPushButton#copyLogPushButton:disabled,
-QPushButton#clearLogPushButton:disabled {
-    background: #1d272d;
-    border-color: #2f3e46;
-    color: #71818a;
-}
+/* 主按钮：未连接时为实色，连接后变为描边的“断开”样式 */
 
 QPushButton#pushButton1 {
-    background: #55b9e7;
-    border-color: #55b9e7;
-    color: #081820;
+    background: #4f9ee8;
+    border-color: #4f9ee8;
+    color: #06121d;
 }
 
 QPushButton#pushButton1:hover {
-    background: #6bc7ee;
-    border-color: #6bc7ee;
+    background: #66adee;
+    border-color: #66adee;
 }
 
 QPushButton#pushButton1:pressed {
-    background: #3aa5d5;
+    background: #3b8bd6;
+    border-color: #3b8bd6;
+}
+
+QPushButton#pushButton1:focus {
+    border-color: #a9d0f2;
 }
 
 QPushButton#pushButton1[connectionState="running"],
 QPushButton#pushButton1[connectionState="starting"],
 QPushButton#pushButton1[connectionState="reconnecting"] {
-    background: #302626;
-    border-color: #765252;
-    color: #efaaaa;
+    background: #26191b;
+    border-color: #573134;
+    color: #f0a2a2;
 }
 
 QPushButton#pushButton1[connectionState="running"]:hover,
 QPushButton#pushButton1[connectionState="starting"]:hover,
 QPushButton#pushButton1[connectionState="reconnecting"]:hover {
-    background: #3a2929;
-    border-color: #a46a6a;
+    background: #301e20;
+    border-color: #774145;
 }
 
-QPushButton#pushButton2 {
-    background: #203744;
-    border-color: #37647a;
-    color: #9fdcff;
+QPushButton#pushButton1[connectionState="running"]:pressed,
+QPushButton#pushButton1[connectionState="starting"]:pressed,
+QPushButton#pushButton1[connectionState="reconnecting"]:pressed {
+    background: #211618;
 }
 
-#controlDivider {
-    color: #30404a;
+QPushButton#pushButton2,
+QPushButton#guidePushButton,
+QPushButton#settingPushButton {
+    background: #1d2328;
+    border-color: #2f373e;
+    color: #dbe2e7;
 }
 
-#logPlainTextEdit {
-    background: #141c21;
-    border-color: #30404a;
-    color: #dae5ea;
-    selection-background-color: #285b73;
-    selection-color: #f1f7fa;
+QPushButton#pushButton2:hover,
+QPushButton#guidePushButton:hover,
+QPushButton#settingPushButton:hover {
+    background: #232a30;
+    border-color: #3c454d;
 }
 
-#logPlainTextEdit:focus {
-    border-color: #5799b8;
+QPushButton#pushButton2:pressed,
+QPushButton#guidePushButton:pressed,
+QPushButton#settingPushButton:pressed {
+    background: #191e22;
 }
 
-QScrollBar::handle:vertical {
-    background: #485b66;
+QPushButton#pushButton2:focus,
+QPushButton#guidePushButton:focus,
+QPushButton#settingPushButton:focus {
+    border-color: #4f7ea9;
 }
 
-QScrollBar::handle:vertical:hover {
-    background: #617784;
+/* 禁用状态需放在最后，以覆盖上方的状态样式 */
+
+QPushButton#pushButton1:disabled,
+QPushButton#pushButton2:disabled,
+QPushButton#guidePushButton:disabled,
+QPushButton#settingPushButton:disabled {
+    background: #1a1f23;
+    border-color: #252b31;
+    color: #5e6870;
+}
+
+QPushButton#openLogPushButton:disabled,
+QPushButton#copyLogPushButton:disabled,
+QPushButton#clearLogPushButton:disabled {
+    color: #4e575e;
 }

@@ -1,3 +1,10 @@
+/*
+ * 主窗口结构样式（颜色见 mainwindow-light.qss / mainwindow-dark.qss）
+ *
+ * 版式约定：左侧为贴边的状态侧栏，右侧为贴边的日志区，二者以 1px 分隔线区分，
+ * 不再使用嵌套的圆角卡片。圆角只用于可交互的按钮，统一为 6px。
+ */
+
 QLabel,
 QPlainTextEdit,
 QMenuBar,
@@ -6,129 +13,147 @@ QMenu {
 }
 
 QMenuBar {
-    padding: 3px 10px;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    padding: 2px 8px;
 }
 
 QMenuBar::item {
     background: transparent;
     border-radius: 4px;
-    padding: 5px 10px;
+    padding: 4px 10px;
 }
 
 QMenu {
     border-width: 1px;
     border-style: solid;
-    padding: 6px;
+    border-radius: 6px;
+    padding: 4px;
 }
 
 QMenu::item {
     border-radius: 4px;
-    padding: 7px 24px 7px 10px;
+    padding: 6px 28px 6px 12px;
+}
+
+QMenu::separator {
+    height: 1px;
+    margin: 4px 8px;
+}
+
+/* 侧栏 */
+
+#sidebar {
+    border-right-width: 1px;
+    border-right-style: solid;
 }
 
 #applicationNameLabel {
-    font-size: 21px;
+    font-size: 16px;
     font-weight: 600;
-}
-
-#applicationSubtitleLabel,
-#logSubtitleLabel,
-#logHintLabel,
-#supportLabel {
-    font-size: 12px;
 }
 
 #versionLabel {
-    border-radius: 4px;
     font-size: 12px;
-    font-weight: 600;
-    margin-left: 6px;
-    padding: 4px 6px;
-}
-
-#controlPanel,
-#logPanel {
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 7px;
 }
 
 #connectionEyebrowLabel,
 #profileEyebrowLabel {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
+}
+
+/* 状态指示点使用字形绘制，可在非整数缩放下保持圆形抗锯齿 */
+#statusIndicator {
+    background: transparent;
+    font-size: 18px;
 }
 
 #statusTitleLabel {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
 }
 
-#profileNameLabel,
-#logTitleLabel {
-    font-size: 17px;
-    font-weight: 600;
+#statusDetailLabel,
+#profileDetailLabel {
+    font-size: 12px;
 }
 
-#statusIndicator {
-    border-radius: 5px;
-}
-
-QPushButton#guidePushButton,
-QPushButton#settingPushButton,
-QPushButton#pushButton1,
-QPushButton#pushButton2,
-QPushButton#openLogPushButton,
-QPushButton#copyLogPushButton,
-QPushButton#clearLogPushButton {
-    min-height: 34px;
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 0 14px;
-}
-
-QPushButton#guidePushButton:focus,
-QPushButton#settingPushButton:focus,
-QPushButton#pushButton1:focus,
-QPushButton#pushButton2:focus,
-QPushButton#openLogPushButton:focus,
-QPushButton#copyLogPushButton:focus,
-QPushButton#clearLogPushButton:focus {
-    border-width: 2px;
-}
-
-QPushButton#pushButton1 {
+#profileNameLabel {
     font-size: 14px;
     font-weight: 600;
 }
 
-#guidePushButton,
-#settingPushButton,
-#copyLogPushButton,
-#clearLogPushButton,
-#openLogPushButton {
-    min-height: 32px;
-    font-size: 12px;
+#qqGroupLabel {
+    font-size: 11px;
+}
+
+/* 日志区 */
+
+#logHeader {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+#logTitleLabel {
+    font-size: 14px;
+    font-weight: 600;
 }
 
 #logPlainTextEdit {
+    border: none;
+    padding: 12px 8px 12px 18px;
+}
+
+/* 按钮 */
+
+QPushButton#pushButton1,
+QPushButton#pushButton2 {
     border-width: 1px;
     border-style: solid;
-    border-radius: 5px;
-    padding: 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 16px;
+}
+
+QPushButton#pushButton2 {
+    font-weight: 500;
+}
+
+/* 侧栏底部的次级按钮 */
+QPushButton#guidePushButton,
+QPushButton#settingPushButton {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 6px;
+    font-size: 12px;
+    min-height: 32px;
+    padding: 0 10px;
+}
+
+/* 日志工具栏使用无边框的文字按钮 */
+QPushButton#openLogPushButton,
+QPushButton#copyLogPushButton,
+QPushButton#clearLogPushButton {
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 12px;
+    min-height: 28px;
+    padding: 0 10px;
 }
 
 QScrollBar:vertical {
     background: transparent;
     margin: 4px 2px;
-    width: 10px;
+    width: 8px;
 }
 
 QScrollBar::handle:vertical {
-    border-radius: 4px;
+    border-radius: 3px;
     min-height: 30px;
 }
 
@@ -138,4 +163,23 @@ QScrollBar::add-page:vertical,
 QScrollBar::sub-page:vertical {
     background: transparent;
     height: 0;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    margin: 2px 4px;
+    height: 8px;
+}
+
+QScrollBar::handle:horizontal {
+    border-radius: 3px;
+    min-width: 30px;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: transparent;
+    width: 0;
 }
