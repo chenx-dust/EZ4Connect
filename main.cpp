@@ -34,7 +34,10 @@ int main(int argc, char *argv[])
     );
 
 #if defined(Q_OS_WINDOWS)
-    QApplication::setFont(QFont("Microsoft YaHei UI", QApplication::font().pointSize()));
+    // 西文使用 Segoe UI，中文字符由 Qt 按顺序回退到微软雅黑
+    QFont applicationFont = QApplication::font();
+    applicationFont.setFamilies({QStringLiteral("Segoe UI"), QStringLiteral("Microsoft YaHei UI")});
+    QApplication::setFont(applicationFont);
 #endif
 
 #if defined(Q_OS_WINDOWS)

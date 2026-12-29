@@ -71,9 +71,16 @@ MainWindow::MainWindow(
 
     ui->setupUi(this);
     ui->pushButton1->setFocus();
-    ui->logPlainTextEdit->setFont(
-        QFontDatabase::systemFont(QFontDatabase::FixedFont)
-    );
+    QFont logFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+#if defined(Q_OS_WINDOWS)
+    // 系统等宽字体在 Windows 上是 Courier New，改用更清晰的等宽字体，中文回退到微软雅黑
+    logFont.setFamilies({
+        QStringLiteral("Cascadia Mono"),
+        QStringLiteral("Consolas"),
+        QStringLiteral("Microsoft YaHei UI")
+    });
+#endif
+    ui->logPlainTextEdit->setFont(logFont);
     QStyleHints *styleHints = QGuiApplication::styleHints();
     applyColorScheme(styleHints->colorScheme());
     connect(styleHints, &QStyleHints::colorSchemeChanged,

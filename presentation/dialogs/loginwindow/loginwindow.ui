@@ -20,6 +20,9 @@
       <string>登录</string>
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
+      <property name="verticalSpacing">
+       <number>4</number>
+      </property>
       <item row="2" column="0">
        <widget class="QLabel" name="label2">
         <property name="text">

@@ -20,6 +20,9 @@
       <string>需要 root 权限</string>
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
+      <property name="verticalSpacing">
+       <number>4</number>
+      </property>
       <item row="2" column="2">
        <widget class="QCheckBox" name="passwordVisibleCheckBox">
         <property name="text">

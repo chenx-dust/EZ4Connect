@@ -4,26 +4,26 @@
  * 所有对话框都以主窗口为父窗口，因此会继承主窗口上设置的样式表。
  * 这里的选择器统一以 QDialog 为前缀，避免影响主窗口本身。
  *
- * 版式约定与主窗口一致：分组以标题加一条细线区分，不使用圆角卡片；
- * 圆角只用于输入框和按钮，统一为 6px，复选框为 4px。
+ * 版式约定：分组为浅底细边的框体，标题放在框外上方；
+ * 分组、输入框和按钮的圆角统一为 6px，复选框为 4px。
  */
 
-/* 分组：标题在上，下方一条细线 */
+/* 分组：标题放在框外上方，框体为浅底细边，用来划分区域 */
 
 QDialog QGroupBox {
-    border: none;
-    border-top-width: 1px;
-    border-top-style: solid;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: 26px;
-    padding-top: 10px;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 24px;
+    padding: 6px 4px 4px 4px;
 }
 
 QDialog QGroupBox::title {
     subcontrol-origin: margin;
     subcontrol-position: top left;
-    left: 0;
+    left: 2px;
     padding: 0 0 6px 0;
 }
 
@@ -74,8 +74,8 @@ QDialog QListWidget {
 
 QDialog QLineEdit,
 QDialog QSpinBox {
-    min-height: 26px;
-    padding: 1px 8px;
+    min-height: 18px;
+    padding: 2px 8px;
 }
 
 QDialog QTextEdit,
@@ -93,7 +93,9 @@ QDialog QListWidget::item {
     padding: 6px 8px;
 }
 
+/* 数字框的默认高度由上下按钮决定，会比单行输入框高，这里固定为相同高度 */
 QDialog QSpinBox {
+    max-height: 18px;
     padding-right: 22px;
 }
 
@@ -125,13 +127,6 @@ QDialog QSpinBox::down-arrow {
     image: url(:/resource/icons/chevron-down.svg);
     width: 10px;
     height: 10px;
-}
-
-QDialog QSpinBox::up-arrow:disabled,
-QDialog QSpinBox::up-arrow:off,
-QDialog QSpinBox::down-arrow:disabled,
-QDialog QSpinBox::down-arrow:off {
-    image: none;
 }
 
 /* 复选框与单选框 */
@@ -177,7 +172,7 @@ QDialog QToolButton {
     border-style: solid;
     border-radius: 6px;
     font-size: 13px;
-    min-height: 28px;
+    min-height: 22px;
     padding: 0 14px;
 }
 
@@ -223,4 +218,71 @@ QDialog QFrame[frameShape="5"] {
 #guideDescriptionLabel {
     font-size: 13px;
     padding-bottom: 6px;
+}
+
+/*
+ * 字号层级
+ *   分组标题  14px 粗体（见上方 QGroupBox）
+ *   正文      13px 常规：标签、输入内容、选项、按钮、选项卡
+ *   说明文字  12px 次要色：提示、示例、版本信息
+ *
+ * QGroupBox 的字体会传给子控件，这里把粗体重置回常规，避免分组内文字整体加粗。
+ * 微软雅黑没有 600 字重，会退回常规体，所以强调统一使用 bold。
+ */
+
+QDialog QGroupBox * {
+    font-weight: normal;
+}
+
+#configVersionLabel,
+#debugTipLabel,
+#debugSecurityWarningLabel,
+ExtraSettingWindow QGroupBox QLabel {
+    font-size: 12px;
+}
+
+#debugSecurityWarningLabel {
+    font-weight: bold;
+}
+
+/* ---- 设置窗口 ---- */
+
+/* “高级”页内容较多，放在滚动区域中，滚动区域本身不绘制背景 */
+#zjuConnectScrollArea,
+#zjuConnectScrollContents {
+    background: transparent;
+}
+
+/* 同一页内各分组的标签列宽度统一，输入框左边缘对齐 */
+#loginTab QGroupBox QLabel {
+    min-width: 76px;
+}
+
+#zjuConnectTab QGroupBox QLabel {
+    min-width: 124px;
+}
+
+/* 分隔符号不参与对齐 */
+#loginTab QLabel#label,
+#loginTab QLabel#label_6,
+#loginTab QLabel#label_7 {
+    min-width: 0;
+}
+
+/* 密码可见性切换使用眼睛图标 */
+#passwordVisibleCheckBox::indicator,
+#certPasswordVisibleCheckBox::indicator,
+#totpSecretVisibleCheckBox::indicator {
+    background: transparent;
+    border: none;
+    width: 18px;
+    height: 18px;
+    image: url(:/resource/icons/eye-off.svg);
+}
+
+#passwordVisibleCheckBox::indicator:checked,
+#certPasswordVisibleCheckBox::indicator:checked,
+#totpSecretVisibleCheckBox::indicator:checked {
+    background: transparent;
+    image: url(:/resource/icons/eye.svg);
 }

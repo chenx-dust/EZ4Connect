@@ -3,7 +3,8 @@ QDialog {
 }
 
 QDialog QGroupBox {
-    border-top-color: #e6e9ed;
+    background: #fafbfc;
+    border-color: #e3e7eb;
     color: #161d23;
 }
 
@@ -198,4 +199,24 @@ QDialog QFrame[frameShape="5"] {
 
 #guideDescriptionLabel {
     color: #5b6670;
+}
+
+/* 说明文字与警告 */
+
+#configVersionLabel,
+#debugTipLabel,
+ExtraSettingWindow QGroupBox QLabel {
+    color: #66717b;
+}
+
+#debugSecurityWarningLabel {
+    color: #b45309;
+}
+
+/* 设置窗口：禁用的眼睛图标 */
+
+#passwordVisibleCheckBox::indicator:disabled,
+#certPasswordVisibleCheckBox::indicator:disabled,
+#totpSecretVisibleCheckBox::indicator:disabled {
+    image: url(:/resource/icons/eye-off-disabled-light.svg);
 }

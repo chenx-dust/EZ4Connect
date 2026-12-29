@@ -10,5 +10,9 @@
         <file>resource/icons/check.svg</file>
         <file>resource/icons/chevron-up.svg</file>
         <file>resource/icons/chevron-down.svg</file>
+        <file>resource/icons/eye.svg</file>
+        <file>resource/icons/eye-off.svg</file>
+        <file>resource/icons/eye-off-disabled-light.svg</file>
+        <file>resource/icons/eye-off-disabled-dark.svg</file>
     </qresource>
 </RCC>
