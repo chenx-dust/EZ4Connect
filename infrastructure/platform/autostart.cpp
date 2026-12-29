@@ -21,7 +21,7 @@ QString nativeApplicationPath()
 
 QString macApplicationBundlePath()
 {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QDir directory(QCoreApplication::applicationDirPath());
     directory.cdUp();
     directory.cdUp();
@@ -33,7 +33,7 @@ QString macApplicationBundlePath()
 
 QString macApplicationBundleName()
 {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     return QFileInfo(macApplicationBundlePath()).baseName();
 #else
     return {};
