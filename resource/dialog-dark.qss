@@ -1,0 +1,201 @@
+QDialog {
+    background: #171b1f;
+}
+
+QDialog QGroupBox {
+    border-top-color: #262c32;
+    color: #eef2f5;
+}
+
+QDialog QTabWidget::pane {
+    border-top-color: #262c32;
+}
+
+QDialog QTabBar::tab {
+    color: #9da8b0;
+}
+
+QDialog QTabBar::tab:hover {
+    color: #eef2f5;
+}
+
+QDialog QTabBar::tab:selected {
+    border-bottom-color: #4f9ee8;
+    color: #eef2f5;
+}
+
+/* 输入控件 */
+
+QDialog QLineEdit,
+QDialog QSpinBox,
+QDialog QTextEdit,
+QDialog QPlainTextEdit,
+QDialog QListWidget {
+    background: #121619;
+    border-color: #30383f;
+    color: #e5eaee;
+    selection-background-color: #24465f;
+    selection-color: #f1f6f9;
+}
+
+QDialog QLineEdit:hover,
+QDialog QSpinBox:hover,
+QDialog QTextEdit:hover,
+QDialog QPlainTextEdit:hover,
+QDialog QListWidget:hover {
+    border-color: #414a52;
+}
+
+QDialog QLineEdit:focus,
+QDialog QSpinBox:focus,
+QDialog QTextEdit:focus,
+QDialog QPlainTextEdit:focus,
+QDialog QListWidget:focus {
+    border-color: #4f9ee8;
+}
+
+QDialog QLineEdit:disabled,
+QDialog QSpinBox:disabled,
+QDialog QTextEdit:disabled,
+QDialog QPlainTextEdit:disabled,
+QDialog QListWidget:disabled {
+    background: #1a1f23;
+    border-color: #252b31;
+    color: #5e6870;
+}
+
+QDialog QLineEdit:read-only {
+    background: #1a1f23;
+}
+
+QDialog QListWidget::item:hover {
+    background: #1e2429;
+}
+
+QDialog QListWidget::item:selected {
+    background: #213547;
+    color: #a9d0f2;
+}
+
+QDialog QSpinBox::up-button:hover,
+QDialog QSpinBox::down-button:hover {
+    background: #20262b;
+}
+
+/* 复选框与单选框 */
+
+QDialog QCheckBox,
+QDialog QRadioButton {
+    color: #e5eaee;
+}
+
+QDialog QCheckBox:disabled,
+QDialog QRadioButton:disabled {
+    color: #5e6870;
+}
+
+QDialog QCheckBox::indicator,
+QDialog QRadioButton::indicator {
+    background: #121619;
+    border-color: #4a545c;
+}
+
+QDialog QCheckBox::indicator:hover,
+QDialog QRadioButton::indicator:hover {
+    border-color: #4f9ee8;
+}
+
+QDialog QCheckBox::indicator:checked {
+    background: #3d8fdc;
+    border-color: #3d8fdc;
+}
+
+QDialog QRadioButton::indicator:checked {
+    background: #121619;
+    border-color: #4f9ee8;
+}
+
+QDialog QCheckBox::indicator:disabled,
+QDialog QRadioButton::indicator:disabled {
+    background: #1a1f23;
+    border-color: #2a3137;
+}
+
+QDialog QCheckBox::indicator:checked:disabled {
+    background: #2b4a66;
+    border-color: #2b4a66;
+}
+
+QDialog QRadioButton::indicator:checked:disabled {
+    background: #1a1f23;
+    border-color: #2b4a66;
+}
+
+/* 按钮 */
+
+QDialog QPushButton,
+QDialog QToolButton {
+    background: #1d2328;
+    border-color: #2f373e;
+    color: #dbe2e7;
+}
+
+QDialog QPushButton:hover,
+QDialog QToolButton:hover {
+    background: #232a30;
+    border-color: #3c454d;
+}
+
+QDialog QPushButton:pressed,
+QDialog QToolButton:pressed {
+    background: #191e22;
+}
+
+QDialog QPushButton:focus,
+QDialog QToolButton:focus {
+    border-color: #4f7ea9;
+}
+
+QDialog QPushButton:default {
+    background: #4f9ee8;
+    border-color: #4f9ee8;
+    color: #06121d;
+}
+
+QDialog QPushButton:default:hover {
+    background: #66adee;
+    border-color: #66adee;
+}
+
+QDialog QPushButton:default:pressed {
+    background: #3b8bd6;
+    border-color: #3b8bd6;
+}
+
+QDialog QPushButton:default:focus {
+    border-color: #a9d0f2;
+}
+
+QDialog QPushButton:disabled,
+QDialog QToolButton:disabled {
+    background: #1a1f23;
+    border-color: #252b31;
+    color: #5e6870;
+}
+
+QDialog QFrame[frameShape="4"],
+QDialog QFrame[frameShape="5"] {
+    background: #262c32;
+}
+
+#guideStepLabel {
+    color: #6fb1ec;
+}
+
+#guideTitleLabel {
+    color: #eef2f5;
+}
+
+#guideDescriptionLabel {
+    color: #9da8b0;
+}

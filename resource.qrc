@@ -4,5 +4,11 @@
         <file>resource/mainwindow.qss</file>
         <file>resource/mainwindow-light.qss</file>
         <file>resource/mainwindow-dark.qss</file>
+        <file>resource/dialog.qss</file>
+        <file>resource/dialog-light.qss</file>
+        <file>resource/dialog-dark.qss</file>
+        <file>resource/icons/check.svg</file>
+        <file>resource/icons/chevron-up.svg</file>
+        <file>resource/icons/chevron-down.svg</file>
     </qresource>
 </RCC>

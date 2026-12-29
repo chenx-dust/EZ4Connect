@@ -430,15 +430,24 @@ void MainWindow::resetZjuConnectUi()
 
 void MainWindow::applyColorScheme(Qt::ColorScheme scheme)
 {
-    const QString themePath = scheme == Qt::ColorScheme::Dark
-        ? QStringLiteral(":/resource/mainwindow-dark.qss")
-        : QStringLiteral(":/resource/mainwindow-light.qss");
+    const bool dark = scheme == Qt::ColorScheme::Dark;
+    const QStringList stylePaths{
+        QStringLiteral(":/resource/mainwindow.qss"),
+        dark ? QStringLiteral(":/resource/mainwindow-dark.qss")
+             : QStringLiteral(":/resource/mainwindow-light.qss"),
+        // 对话框均以主窗口为父窗口，样式表会自动向下传递
+        QStringLiteral(":/resource/dialog.qss"),
+        dark ? QStringLiteral(":/resource/dialog-dark.qss")
+             : QStringLiteral(":/resource/dialog-light.qss"),
+    };
 
     QString styleSheet;
-    if (!appendStyleSheet(QStringLiteral(":/resource/mainwindow.qss"), styleSheet)
-        || !appendStyleSheet(themePath, styleSheet))
+    for (const QString &path : stylePaths)
     {
-        return;
+        if (!appendStyleSheet(path, styleSheet))
+        {
+            return;
+        }
     }
 
     setStyleSheet(styleSheet);

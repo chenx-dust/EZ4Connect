@@ -1,10 +1,8 @@
 #include "configurationguidedialog.h"
 
 #include <QCheckBox>
-#include <QDialogButtonBox>
 #include <QFileDialog>
 #include <QFormLayout>
-#include <QFont>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -47,15 +45,17 @@ ConfigurationGuideDialog::ConfigurationGuideDialog(
     setMinimumSize(520, 340);
 
     auto *layout = new QVBoxLayout(this);
+    layout->setContentsMargins(20, 18, 20, 16);
+    layout->setSpacing(6);
 
+    // 字号与颜色由主窗口样式表（dialog.qss）按对象名设置
     stepLabel = new QLabel(this);
+    stepLabel->setObjectName("guideStepLabel");
     titleLabel = new QLabel(this);
-    QFont titleFont = titleLabel->font();
-    titleFont.setPointSize(titleFont.pointSize() + 4);
-    titleFont.setBold(true);
-    titleLabel->setFont(titleFont);
+    titleLabel->setObjectName("guideTitleLabel");
 
     descriptionLabel = new QLabel(this);
+    descriptionLabel->setObjectName("guideDescriptionLabel");
     descriptionLabel->setWordWrap(true);
 
     layout->addWidget(stepLabel);
@@ -69,12 +69,21 @@ ConfigurationGuideDialog::ConfigurationGuideDialog(
     pages->addWidget(createCredentialsPage());
     layout->addWidget(pages, 1);
 
-    auto *buttonBox = new QDialogButtonBox(QDialogButtonBox::Cancel, this);
-    backButton = buttonBox->addButton("上一步", QDialogButtonBox::ActionRole);
-    nextButton = buttonBox->addButton("下一步", QDialogButtonBox::AcceptRole);
-    layout->addWidget(buttonBox);
+    // 取消放在左侧，上一步、下一步按前进方向排在右侧
+    auto *navigationLayout = new QHBoxLayout();
+    navigationLayout->setSpacing(8);
+    auto *cancelButton = new QPushButton("取消", this);
+    backButton = new QPushButton("上一步", this);
+    nextButton = new QPushButton("下一步", this);
+    nextButton->setDefault(true);
+    navigationLayout->addWidget(cancelButton);
+    navigationLayout->addStretch(1);
+    navigationLayout->addWidget(backButton);
+    navigationLayout->addWidget(nextButton);
+    layout->addSpacing(6);
+    layout->addLayout(navigationLayout);
 
-    connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    connect(cancelButton, &QPushButton::clicked, this, &QDialog::reject);
     connect(backButton, &QPushButton::clicked, this, &ConfigurationGuideDialog::goBack);
     connect(nextButton, &QPushButton::clicked, this, &ConfigurationGuideDialog::goNext);
     connect(
