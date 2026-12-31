@@ -69,6 +69,8 @@ private:
 
     void setupTrayIcon();
 
+    void showAndActivate();
+
     void setupProfileMenu();
 
     void refreshProfileMenu();

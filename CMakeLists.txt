@@ -91,16 +91,22 @@ if (WIN32)
     set(PLATFORM_LIBS wininet rasapi32 shell32)
 elseif(APPLE)
     message("Building for MacOS")
-    
+
+    enable_language(OBJCXX)
+
     set(MACOSX_BUNDLE_ICON_FILE icon.icns)
-    
+
     set(app_icon_macos ${CMAKE_CURRENT_SOURCE_DIR}/resource/icon.icns)
     set_source_files_properties(${app_icon_macos} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
 
     add_executable(${PROJECT_NAME} MACOSX_BUNDLE
         ${SOURCE_FILES}
+        infrastructure/platform/macosapp.mm
         ${app_icon_macos}
     )
+
+    find_library(APPKIT_FRAMEWORK AppKit REQUIRED)
+    set(PLATFORM_LIBS ${APPKIT_FRAMEWORK})
 
     set_target_properties(${PROJECT_NAME}
         PROPERTIES MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/resource/Info.plist")

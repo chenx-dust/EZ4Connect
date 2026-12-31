@@ -24,6 +24,7 @@
 #include "application/settingsmigrator.h"
 #include "infrastructure/coreprocess/devicetrust.h"
 #include "infrastructure/logging/applicationlogfile.h"
+#include "infrastructure/platform/macosapp.h"
 #include "infrastructure/storage/applicationpaths.h"
 #include "infrastructure/update/updatechecker.h"
 #include "presentation/coordinators/connectionuicontroller.h"
@@ -147,6 +148,30 @@ MainWindow::MainWindow(
             });
     setupTrayIcon();
     setupProfileMenu();
+
+#if defined(Q_OS_MACOS)
+    MacOSApp::installReopenHandler([self = QPointer<MainWindow>(this)]()
+    {
+        if (!self)
+        {
+            return;
+        }
+        if (self->isHidden() || self->isMinimized())
+        {
+            self->showAndActivate();
+        }
+        else if (QWidget *modal = QApplication::activeModalWidget())
+        {
+            MacOSApp::activateApplication();
+            modal->raise();
+            modal->activateWindow();
+        }
+        else
+        {
+            self->showAndActivate();
+        }
+    });
+#endif
 
     setWindowIcon(QIcon(QPixmap(":/resource/icon.png").scaled(
         512, 512, Qt::KeepAspectRatio, Qt::SmoothTransformation
@@ -370,7 +395,7 @@ MainWindow::MainWindow(
 
     if (!profileService->silentStartEnabled())
     {
-        show();
+        showAndActivate();
         if (isFirstLaunch)
         {
             QTimer::singleShot(
@@ -398,6 +423,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
 
 void MainWindow::changeEvent(QEvent *event)
 {
+#if !defined(Q_OS_MACOS)
     if (event->type() == QEvent::WindowStateChange)
     {
         QWindowStateChangeEvent *stateChangeEvent = static_cast<QWindowStateChangeEvent *>(event);
@@ -406,12 +432,11 @@ void MainWindow::changeEvent(QEvent *event)
             event->ignore();
             hide();
             showNotification("EZ4Connect", "程序已最小化到系统托盘，单击图标可恢复窗口。", QSystemTrayIcon::MessageIcon::Information);
+            return;
         }
     }
-    else
-    {
-        event->accept();
-    }
+#endif
+    QMainWindow::changeEvent(event);
 }
 
 void MainWindow::clearLog()
@@ -554,21 +579,18 @@ void MainWindow::setupTrayIcon()
     trayIcon->setIcon(
         QIcon(QPixmap(":/resource/icon.png").scaled(512, 512, Qt::KeepAspectRatio, Qt::SmoothTransformation)));
     trayIcon->setToolTip(QApplication::applicationName());
-    connect(trayIcon, &QSystemTrayIcon::activated, this, [&](QSystemTrayIcon::ActivationReason reason) {
+#if !defined(Q_OS_MACOS)
+    connect(trayIcon, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {
         switch (reason)
         {
         case QSystemTrayIcon::Context:
             break;
         default:
-            if (isHidden())
-            {
-                show();
-            }
-            setWindowState(Qt::WindowState::WindowActive);
-            setFocus();
+            showAndActivate();
             break;
         }
     });
+#endif
 
     trayConnectAction = new QAction("连接服务器", this);
     trayProfileMenu = new QMenu("配置选择", this);
@@ -582,14 +604,27 @@ void MainWindow::setupTrayIcon()
     trayMenu->addAction(trayShowAction);
     trayMenu->addAction(trayCloseAction);
     connect(trayConnectAction, &QAction::triggered, this, [&]() { ui->pushButton1->click(); });
-    connect(trayShowAction, &QAction::triggered, this, [&]() {
-        show();
-        setWindowState(Qt::WindowState::WindowActive);
-        setFocus();
-    });
+    connect(trayShowAction, &QAction::triggered, this, &MainWindow::showAndActivate);
     connect(trayCloseAction, &QAction::triggered, this, &MainWindow::gracefullyQuit);
     trayIcon->setContextMenu(trayMenu);
     trayIcon->show();
+}
+
+void MainWindow::showAndActivate()
+{
+    if (isMinimized())
+    {
+        setWindowState((windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+    }
+    else
+    {
+        setWindowState(windowState() | Qt::WindowActive);
+    }
+    show();
+    MacOSApp::activateApplication();
+    raise();
+    activateWindow();
+    setFocus();
 }
 
 void MainWindow::setupProfileMenu()
@@ -1027,12 +1062,11 @@ void MainWindow::showNotification(const QString &title, const QString &content, 
         10000
     );
 
-    connect(trayIcon, &QSystemTrayIcon::messageClicked, this, [&]()
+    connect(trayIcon, &QSystemTrayIcon::messageClicked, this, [this]()
     {
         disconnect(trayIcon, &QSystemTrayIcon::messageClicked, nullptr, nullptr);
 
-        show();
-        setWindowState(Qt::WindowState::WindowActive);
+        showAndActivate();
     });
 }
 
@@ -1069,6 +1103,8 @@ void MainWindow::gracefullyQuit()
 
 MainWindow::~MainWindow()
 {
+    MacOSApp::installReopenHandler({});
+
     delete coordinator;
     coordinator = nullptr;
 
