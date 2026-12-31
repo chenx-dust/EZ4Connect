@@ -3,6 +3,8 @@
 #include <QDesktopServices>
 #include <QMessageBox>
 #include <QHostAddress>
+#include <QKeySequence>
+#include <QShortcut>
 #include <QStandardPaths>
 
 #include "settingwindow.h"
@@ -26,7 +28,10 @@ SettingWindow::SettingWindow(QWidget *parent, QSettings *inputSettings, const QS
     setWindowModality(Qt::WindowModal);
     setAttribute(Qt::WA_DeleteOnClose);
 
-#if !defined(Q_OS_MACOS)
+#if defined(Q_OS_MACOS)
+    auto *closeShortcut = new QShortcut(QKeySequence::Close, this);
+    connect(closeShortcut, &QShortcut::activated, this, &QWidget::close);
+#else
     ui->commonTabLabelHideDockIcon->hide();
     ui->hideDockIconCheckBox->hide();
 #endif

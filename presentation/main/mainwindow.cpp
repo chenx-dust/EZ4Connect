@@ -11,7 +11,9 @@
 #include <QGuiApplication>
 #include <QActionGroup>
 #include <QInputDialog>
+#include <QKeySequence>
 #include <QMargins>
+#include <QShortcut>
 #include <QStyle>
 #include <QStyleHints>
 #include <QTimer>
@@ -150,6 +152,9 @@ MainWindow::MainWindow(
     setupProfileMenu();
 
 #if defined(Q_OS_MACOS)
+    auto *closeShortcut = new QShortcut(QKeySequence::Close, this);
+    connect(closeShortcut, &QShortcut::activated, this, &QWidget::close);
+
     MacOSApp::installReopenHandler([self = QPointer<MainWindow>(this)]()
     {
         if (!self)
