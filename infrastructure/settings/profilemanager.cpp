@@ -189,6 +189,19 @@ void ProfileManager::setSilentStartEnabled(bool enabled) const
     state.sync();
 }
 
+bool ProfileManager::hideDockIconEnabled() const
+{
+    QSettings state(statePath, QSettings::IniFormat);
+    return state.value("Global/HideDockIcon", false).toBool();
+}
+
+void ProfileManager::setHideDockIconEnabled(bool enabled) const
+{
+    QSettings state(statePath, QSettings::IniFormat);
+    state.setValue("Global/HideDockIcon", enabled);
+    state.sync();
+}
+
 QString ProfileManager::ensureUniqueProfileId(const QString &baseId) const
 {
     QString candidate = baseId;

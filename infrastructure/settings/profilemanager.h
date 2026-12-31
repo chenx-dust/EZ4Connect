@@ -38,6 +38,10 @@ public:
 
     void setSilentStartEnabled(bool enabled) const;
 
+    bool hideDockIconEnabled() const override;
+
+    void setHideDockIconEnabled(bool enabled) const;
+
 private:
     QString configRootPath;
     QString profilesPath;

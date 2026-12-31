@@ -405,6 +405,10 @@ MainWindow::MainWindow(
             );
         }
     }
+    else if (profileService->hideDockIconEnabled())
+    {
+        MacOSApp::setDockIconHidden(true);
+    }
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)
@@ -412,8 +416,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     if (connectionSession != nullptr && connectionSession->isActive())
     {
         event->ignore();
-        hide();
-        showNotification("EZ4Connect", "程序已最小化到系统托盘，单击图标可恢复窗口。", QSystemTrayIcon::MessageIcon::Information);
+        hideToTray();
     }
     else
     {
@@ -430,8 +433,7 @@ void MainWindow::changeEvent(QEvent *event)
         if (windowState().testFlag(Qt::WindowMinimized) == true && !(stateChangeEvent->oldState() & Qt::WindowMinimized))
         {
             event->ignore();
-            hide();
-            showNotification("EZ4Connect", "程序已最小化到系统托盘，单击图标可恢复窗口。", QSystemTrayIcon::MessageIcon::Information);
+            hideToTray();
             return;
         }
     }
@@ -612,6 +614,7 @@ void MainWindow::setupTrayIcon()
 
 void MainWindow::showAndActivate()
 {
+    MacOSApp::setDockIconHidden(false);
     if (isMinimized())
     {
         setWindowState((windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
@@ -625,6 +628,16 @@ void MainWindow::showAndActivate()
     raise();
     activateWindow();
     setFocus();
+}
+
+void MainWindow::hideToTray()
+{
+    hide();
+    if (profileService->hideDockIconEnabled())
+    {
+        MacOSApp::setDockIconHidden(true);
+    }
+    showNotification("EZ4Connect", "程序已最小化到系统托盘，单击图标可恢复窗口。", QSystemTrayIcon::MessageIcon::Information);
 }
 
 void MainWindow::setupProfileMenu()

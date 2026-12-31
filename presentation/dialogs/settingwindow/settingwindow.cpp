@@ -26,6 +26,11 @@ SettingWindow::SettingWindow(QWidget *parent, QSettings *inputSettings, const QS
     setWindowModality(Qt::WindowModal);
     setAttribute(Qt::WA_DeleteOnClose);
 
+#if !defined(Q_OS_MACOS)
+    ui->commonTabLabelHideDockIcon->hide();
+    ui->hideDockIconCheckBox->hide();
+#endif
+
     loadSettings();
 
     connect(ui->openLogDirectoryPushButton, &QPushButton::clicked, this, [this]()
@@ -224,6 +229,9 @@ void SettingWindow::loadSettings()
     ProfileManager profileManager;
     ui->autoStartCheckBox->setChecked(profileManager.autoStartEnabled());
     ui->silentStartCheckBox->setChecked(profileManager.silentStartEnabled());
+#if defined(Q_OS_MACOS)
+    ui->hideDockIconCheckBox->setChecked(profileManager.hideDockIconEnabled());
+#endif
     ui->connectAfterStartCheckBox->setChecked(settings->value("Common/ConnectAfterStart").toBool());
     ui->checkUpdateAfterStartCheckBox->setChecked(settings->value("Common/CheckUpdateAfterStart").toBool());
     ui->autoSetProxyCheckBox->setChecked(settings->value("Common/AutoSetProxy").toBool());
@@ -319,6 +327,9 @@ void SettingWindow::applySettings()
         AutoStart::setEnabled(ui->autoStartCheckBox->isChecked());
     profileManager.setAutoStartEnabled(newAutoStart);
     profileManager.setSilentStartEnabled(ui->silentStartCheckBox->isChecked());
+#if defined(Q_OS_MACOS)
+    profileManager.setHideDockIconEnabled(ui->hideDockIconCheckBox->isChecked());
+#endif
 
     settings->setValue("Credential/Username", ui->usernameLineEdit->text());
     settings->setValue("Credential/Password", QString(ui->passwordLineEdit->text().toUtf8().toBase64()));

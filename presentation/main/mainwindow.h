@@ -71,6 +71,8 @@ private:
 
     void showAndActivate();
 
+    void hideToTray();
+
     void setupProfileMenu();
 
     void refreshProfileMenu();

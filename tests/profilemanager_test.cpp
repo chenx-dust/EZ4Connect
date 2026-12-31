@@ -29,6 +29,23 @@ bool createsPhysicalFilesForEmptyProfiles()
         qCritical() << "empty named profile file was not created";
         return false;
     }
+    if (manager.hideDockIconEnabled())
+    {
+        qCritical() << "hide dock icon should default to false";
+        return false;
+    }
+    manager.setHideDockIconEnabled(true);
+    if (!manager.hideDockIconEnabled())
+    {
+        qCritical() << "hide dock icon was not persisted";
+        return false;
+    }
+    manager.setHideDockIconEnabled(false);
+    if (manager.hideDockIconEnabled())
+    {
+        qCritical() << "hide dock icon could not be disabled";
+        return false;
+    }
     return true;
 }
 }

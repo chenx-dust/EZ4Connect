@@ -33,6 +33,7 @@ public:
 
     QString normalizeProfileId(const QString &name) const;
     bool silentStartEnabled() const;
+    bool hideDockIconEnabled() const;
     void migrateAutoStartSetting(bool enabled);
 
 private:

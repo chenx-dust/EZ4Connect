@@ -175,6 +175,11 @@ bool ProfileService::silentStartEnabled() const
     return profileBackend->silentStartEnabled();
 }
 
+bool ProfileService::hideDockIconEnabled() const
+{
+    return profileBackend->hideDockIconEnabled();
+}
+
 void ProfileService::migrateAutoStartSetting(bool enabled)
 {
     profileBackend->setAutoStartEnabled(enabled);

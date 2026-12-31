@@ -94,6 +94,11 @@ public:
         return false;
     }
 
+    bool hideDockIconEnabled() const override
+    {
+        return hideDockIcon;
+    }
+
     void setAutoStartEnabled(bool enabled) const override
     {
         migratedAutoStart = enabled;
@@ -101,6 +106,7 @@ public:
 
     mutable QString activeId;
     mutable bool migratedAutoStart = false;
+    bool hideDockIcon = false;
     bool allowActiveProfileChange = true;
     bool allowProfileRemoval = true;
 
@@ -190,8 +196,10 @@ bool managesCurrentProfileAsOneUnit()
     }
 
     fake->allowProfileRemoval = true;
+    fake->hideDockIcon = true;
     service.migrateAutoStartSetting(true);
     if (!fake->migratedAutoStart
+        || !service.hideDockIconEnabled()
         || !service.removeCurrentAndSwitchToDefault()
         || !service.currentProfileId().isEmpty())
     {
